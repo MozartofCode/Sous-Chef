@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+  Diner counter: yolk yellow, enamel navy, eggshell white. Red means heat and
+  nothing else; green means the coach is connected and nothing else.
+*/
+@theme {
+  --color-yolk: #ffc629;
+  --color-yolk-deep: #ffab0a;
+  --color-butter: #ffe7a3;
+  --color-shell: #fff8ea;
+  --color-pan: #1a2040;
+  --color-pan-soft: #2b3364;
+  --color-heat: #e5412d;
+  --color-chive: #37b37e;
+
+  --font-display: var(--font-bricolage), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+
+  --animate-screen-in: screen-in 260ms ease-out both;
+  --animate-stage-flash: stage-flash 1700ms ease-in-out both;
+  --animate-wobble: wobble 7s ease-in-out infinite;
+  --animate-breathe: breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stage-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  14%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+    visibility: hidden;
+  }
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    border-radius: 58% 42% 47% 53% / 55% 48% 52% 45%;
+  }
+  50% {
+    border-radius: 47% 53% 56% 44% / 48% 56% 44% 52%;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+html {
+  background: var(--color-shell);
+  color: var(--color-pan);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Bricolage is a width-axis face: headlines run slightly condensed and heavy. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+:focus-visible {
+  outline: 4px solid var(--color-pan);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-shell);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  /* The stage announcement still has to be readable, so hold it without motion. */
+  .stage-flash {
+    animation: stage-flash-still 1700ms linear both !important;
+  }
+}
+
+@keyframes stage-flash-still {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

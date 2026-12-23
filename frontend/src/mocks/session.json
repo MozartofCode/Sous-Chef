@@ -1,0 +1,47 @@
+{
+  "token": "auth_tokens/mock",
+  "expires_at": "2026-12-22T20:45:00Z",
+  "new_session_expires_at": "2026-12-22T20:16:00Z",
+  "model": "gemini-4-live",
+  "api_version": "v1beta",
+  "live_config": {
+    "responseModalities": ["AUDIO"],
+    "systemInstruction": "Mock coach prompt.",
+    "tools": [
+      {
+        "functionDeclarations": [
+          {
+            "name": "next_stage",
+            "description": "Mock declaration.",
+            "parameters": {
+              "type": "OBJECT",
+              "properties": {
+                "from_stage": {
+                  "type": "STRING",
+                  "enum": ["gather", "whisk", "move_phone", "melt_butter", "cook", "review"]
+                },
+                "reason": { "type": "STRING" }
+              },
+              "required": ["from_stage", "reason"]
+            }
+          }
+        ]
+      }
+    ],
+    "speechConfig": { "voiceConfig": { "prebuiltVoiceConfig": { "voiceName": "Kore" } } },
+    "proactivity": { "proactiveAudio": true, "proactiveVideo": true },
+    "realtimeInputConfig": { "turnCoverage": "TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO" },
+    "contextWindowCompression": { "slidingWindow": {} },
+    "sessionResumption": {},
+    "outputAudioTranscription": {}
+  },
+  "kickoff_text": "[APP] Session started. Current stage: gather. Mock kickoff.",
+  "stage_messages": {
+    "gather": "[APP] Current stage: gather. Mock stage message.",
+    "whisk": "[APP] Current stage: whisk. Mock stage message.",
+    "move_phone": "[APP] Current stage: move_phone. Mock stage message.",
+    "melt_butter": "[APP] Current stage: melt_butter. Mock stage message.",
+    "cook": "[APP] Current stage: cook. Mock stage message.",
+    "review": "[APP] Current stage: review. Mock stage message."
+  }
+}
