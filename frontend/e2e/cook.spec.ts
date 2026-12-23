@@ -48,17 +48,17 @@ test("tap Next through all six stages to Done, then End", async ({ page }) => {
 
   const steps: Array<[label: string, next: string]> = [
     ["I have everything", "whisk"],
-    ["It's all yellow", "move_phone"],
-    ["The pan is in view", "melt_butter"],
-    ["Butter is foaming", "cook"],
-    ["No liquid egg left", "review"],
+    ["Eggs are whisked", "move_phone"],
+    ["Phone is in place", "melt_butter"],
+    ["Butter is melted", "cook"],
+    ["Eggs are cooked", "review"],
   ];
   for (const [label, next] of steps) {
     await page.waitForTimeout(1600); // the double-advance guard
     await page.getByRole("button", { name: label }).click();
     await expect(page.locator(`main[data-stage='${next}']`)).toBeVisible();
   }
-  await expect(page.getByText("Check that no liquid egg remains.")).toBeVisible();
+  await expect(page.getByText("Check that no liquid egg remains.", { exact: true })).toBeVisible();
 
   // Let the fake coach finish its review so the Done screen has something to show.
   await expect(page.getByTestId("caption")).toContainText("a little sooner", { timeout: 10_000 });

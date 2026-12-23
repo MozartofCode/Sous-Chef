@@ -1,70 +1,87 @@
 {
-  "recipe": {
-    "title": "Fluffy scrambled eggs",
-    "ingredients": ["2 eggs", "A pinch of salt", "1 tablespoon butter"],
-    "tools": ["Nonstick pan", "Spatula", "Bowl", "Fork"],
-    "heat": "Medium"
-  },
-  "stages": [
-    {
-      "id": "gather",
-      "order": 1,
-      "title": "Gather",
-      "phone_position": "On the counter, facing your workspace",
-      "user_hint": "Put everything where the camera can see it.",
-      "checklist": ["Eggs", "Butter", "Salt", "Bowl", "Pan", "Spatula", "Fork"],
-      "heat_on": false,
-      "next_label": "I have everything"
+    "recipe": {
+        "title": "Fluffy scrambled eggs",
+        "ingredients": [
+            "2 eggs",
+            "A pinch of salt",
+            "1 tablespoon butter"
+        ],
+        "tools": [
+            "Nonstick pan",
+            "Spatula",
+            "Bowl",
+            "Fork"
+        ],
+        "heat": "Medium"
     },
-    {
-      "id": "whisk",
-      "order": 2,
-      "title": "Crack and whisk",
-      "phone_position": "On the counter, facing your workspace",
-      "user_hint": "Crack both eggs into the bowl, add a pinch of salt, then whisk with the fork.",
-      "checklist": [],
-      "heat_on": false,
-      "next_label": "It's all yellow"
-    },
-    {
-      "id": "move_phone",
-      "order": 3,
-      "title": "Move phone",
-      "phone_position": "Propped beside the stove, angled down into the pan",
-      "user_hint": "Fit the whole pan inside the circle.",
-      "checklist": [],
-      "heat_on": false,
-      "next_label": "The pan is in view"
-    },
-    {
-      "id": "melt_butter",
-      "order": 4,
-      "title": "Melt butter",
-      "phone_position": "Beside the stove, looking into the pan",
-      "user_hint": "Medium heat. Add the butter and let it melt and foam.",
-      "checklist": [],
-      "heat_on": true,
-      "next_label": "Butter is foaming"
-    },
-    {
-      "id": "cook",
-      "order": 5,
-      "title": "Cook",
-      "phone_position": "Beside the stove, looking into the pan",
-      "user_hint": "Pour in the eggs. Push gently from the edges and keep them moving.",
-      "checklist": [],
-      "heat_on": true,
-      "next_label": "No liquid egg left"
-    },
-    {
-      "id": "review",
-      "order": 6,
-      "title": "Plate and review",
-      "phone_position": "Held over the plate",
-      "user_hint": "Heat off. Slide the eggs onto a plate and show the coach.",
-      "checklist": [],
-      "heat_on": false,
-      "next_label": "Finish"
-    }
-  ]
+    "stages": [
+        {
+            "id": "gather",
+            "order": 1,
+            "title": "Gather",
+            "phone_position": "On the counter, facing your workspace",
+            "user_hint": "Put everything where the camera can see it.",
+            "checklist": [
+                "Eggs",
+                "Butter",
+                "Salt",
+                "Bowl",
+                "Pan",
+                "Spatula",
+                "Fork"
+            ],
+            "heat_on": false,
+            "next_label": "I have everything"
+        },
+        {
+            "id": "whisk",
+            "order": 2,
+            "title": "Crack and whisk",
+            "phone_position": "On the counter, facing your workspace",
+            "user_hint": "Crack both eggs into the bowl, add a pinch of salt, then whisk with the fork.",
+            "checklist": [],
+            "heat_on": false,
+            "next_label": "Eggs are whisked"
+        },
+        {
+            "id": "move_phone",
+            "order": 3,
+            "title": "Move phone",
+            "phone_position": "Propped beside the stove, angled down into the pan",
+            "user_hint": "Prop your phone beside the stove so the whole pan is in view. Keep it away from heat and splatter.",
+            "checklist": [],
+            "heat_on": false,
+            "next_label": "Phone is in place"
+        },
+        {
+            "id": "melt_butter",
+            "order": 4,
+            "title": "Melt butter",
+            "phone_position": "Propped beside the stove, angled down into the pan",
+            "user_hint": "Turn the heat to medium and add the butter.",
+            "checklist": [],
+            "heat_on": true,
+            "next_label": "Butter is melted"
+        },
+        {
+            "id": "cook",
+            "order": 5,
+            "title": "Cook",
+            "phone_position": "Propped beside the stove, angled down into the pan",
+            "user_hint": "Pour in the eggs and keep them moving. Check that no liquid egg remains.",
+            "checklist": [],
+            "heat_on": true,
+            "next_label": "Eggs are cooked"
+        },
+        {
+            "id": "review",
+            "order": 6,
+            "title": "Plate and review",
+            "phone_position": "Held over the plate",
+            "user_hint": "Put the eggs on a plate and hold your phone over it. Check that no liquid egg remains.",
+            "checklist": [],
+            "heat_on": false,
+            "next_label": "Finish"
+        }
+    ]
 }

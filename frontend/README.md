@@ -41,7 +41,7 @@ Open `http://localhost:3000`. The app is built for a phone in portrait; use your
 
 `NEXT_PUBLIC_MOCK=1` changes two things and nothing else:
 
-- `src/lib/api.ts` returns the fixtures in `src/mocks/*.json` instead of calling the backend.
+- `src/lib/api.ts` returns the fixtures in `src/mocks/*.json` instead of calling the backend. `stages.json` is a copy of the real backend's `/api/stages` response (taken December 22, 2026).
 - `src/lib/liveSession.ts` opens `src/mocks/fakeLive.ts` instead of a Gemini connection. The fake coach writes a caption every few seconds (it has no voice) and calls `next_stage` for the current stage after 8 seconds.
 
 The camera and mic are still real. On a computer with no webcam, add `?fakecam` to the address (`http://localhost:3000/?fakecam`) to get a painted countertop instead. That switch exists only in mock mode.
@@ -121,6 +121,8 @@ sendText: (text) => safely(() => live.sendClientContent({ turns: [{ role: "user"
 - Message fields used in `onmessage` match the SDK's `LiveServerMessage`: `serverContent.modelTurn.parts[].inlineData.data`, `serverContent.interrupted`, `serverContent.outputTranscription.text`, `serverContent.turnComplete`, `toolCall.functionCalls[]` (`id`, `name`, `args`), `sessionResumptionUpdate.resumable` / `.newHandle`, `goAway`.
 - Temporary tokens work only with API version `v1beta`, used as `apiKey`. The app takes the version from the session response.
 - `sendToolResponse({ functionResponses: [{ id, name, response }] })` is the reply shape. No `scheduling` is set, so the default applies.
+- `next_stage` is NON_BLOCKING by default on this model (backend README), so the coach may keep talking while the app answers. The reply's `scheduling` is left at the default, `WHEN_IDLE`. If the coach is slow to switch stage in real cooks, try `scheduling: "INTERRUPT"` on the `ok: true` reply.
+- The token locks the whole live config, so the browser never edits `live_config`. The resume handle goes to `POST /api/session` as `resume_handle`; "retry without the handle" is a new session request with `null`.
 - Video is capped at 1 frame per second by the API; mic audio is `audio/pcm;rate=16000`; model audio is always 24 kHz.
 
 ## Differences from the tech spec
