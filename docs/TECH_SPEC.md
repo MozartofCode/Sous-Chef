@@ -554,7 +554,7 @@ From the product spec:
 
 Found while checking Google's docs (December 22, 2026):
 
-- **Free-tier daily limits are low.** The documented free limits for `gemini-live-1` are 5 requests per minute, 20 per day and 5 concurrent sessions. The figures for `gemini-4-live` were not on the pages read; assume similar until checked in AI Studio. Each cook uses at least one connection plus one per reconnect, so ten testers in a day may not fit. Check the real numbers before a test day, and keep reconnects rare.
+- **Free-tier limits depend on the model.** Google's rate-limit page lists `gemini-4-live` on the free tier with requests per minute "Not set", requests per day "Not set", and 65,000 tokens per minute. `gemini-live-1` is far tighter: 5 requests per minute, 20 per day, 5 concurrent sessions. So stay on `gemini-4-live` for testing. Not documented: the concurrent-session cap for `gemini-4-live`, and whether a "request" is a connection or a message. The tokens-per-minute cap is shared by everyone using the same key, so several testers cooking at once may hit it; test with two phones before a test day.
 - **Video sessions end after about 2 minutes without context compression.** Compression is on in the config; integration step 9 proves it.
 - `gemini-live-1` is Google's recommended production voice model and also supports proactive video. If `gemini-4-live` disappoints in real cooks, switching is one env var (`GEMINI_LIVE_MODEL`); note that its resumption state is dropped after 1 hour.
 - Items marked **Verify at build time** in sections 4.5, 4.6 and 5.6 could not be confirmed from the docs and must be settled against the installed SDKs.
