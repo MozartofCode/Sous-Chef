@@ -92,8 +92,7 @@ STAGES: tuple[Stage, ...] = (
         order=3,
         title="Move phone",
         phone_position="Propped beside the stove, angled down into the pan",
-        user_hint="Prop your phone beside the stove so the whole pan is in view. "
-        "Keep it away from heat and splatter.",
+        user_hint="Prop your phone beside the stove so the whole pan is in view.",
         checklist=(),
         heat_on=False,
         next_label="Phone is in place",
@@ -133,10 +132,10 @@ STAGES: tuple[Stage, ...] = (
         order=5,
         title="Cook",
         phone_position="Propped beside the stove, angled down into the pan",
-        user_hint="Pour in the eggs and keep them moving. Check that no liquid egg remains.",
+        user_hint="Pour in the eggs and keep them moving.",
         checklist=(),
         heat_on=True,
-        next_label="Eggs are cooked",
+        next_label="No liquid egg left",
         coach_goal=(
             "Have the user pour in the eggs, push them gently from the edges with the spatula, "
             "and keep them moving."
@@ -160,8 +159,7 @@ STAGES: tuple[Stage, ...] = (
         order=6,
         title="Plate and review",
         phone_position="Held over the plate",
-        user_hint="Put the eggs on a plate and hold your phone over it. "
-        "Check that no liquid egg remains.",
+        user_hint="Put the eggs on a plate and hold your phone over it.",
         checklist=(),
         heat_on=False,
         next_label="Finish",

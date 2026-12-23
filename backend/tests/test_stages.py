@@ -67,6 +67,15 @@ def test_gather_matches_contract_example(client):
     }
 
 
-def test_safety_text_on_cook_and_review(client):
+def test_hints_do_not_repeat_fixed_safety_text(client):
+    # The frontend shows the safety reminders as fixed text (TECH_SPEC.md section 6),
+    # so the hints must not repeat them.
     stages = {s["id"]: s for s in client.get("/api/stages").json()["stages"]}
-    assert "heat and splatter" in stages["move_phone"]["user_hint"]
+    for stage in stages.values():
+        assert "splatter" not in stage["user_hint"]
+        assert "liquid egg remains" not in stage["user_hint"]
+
+
+def test_cook_label_does_not_declare_food_done(client):
+    stages = {s["id"]: s for s in client.get("/api/stages").json()["stages"]}
+    assert stages["cook"]["next_label"] == "No liquid egg left"

@@ -51,7 +51,7 @@ test("tap Next through all six stages to Done, then End", async ({ page }) => {
     ["Eggs are whisked", "move_phone"],
     ["Phone is in place", "melt_butter"],
     ["Butter is melted", "cook"],
-    ["Eggs are cooked", "review"],
+    ["No liquid egg left", "review"],
   ];
   for (const [label, next] of steps) {
     await page.waitForTimeout(1600); // the double-advance guard
